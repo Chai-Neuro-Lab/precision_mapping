@@ -1,4 +1,4 @@
-from feature_extraction import clusters, utils, surface_area, connectivity, sharpness
+from feature_extraction import clusters, utils, surface_area, connectivity, sharpness, parcellation_overlap
 
 def extract_features(args):
 
@@ -10,3 +10,4 @@ def extract_features(args):
     surface_area.get_surface_area(args)
     connectivity.get_network_connectivity(args)
     sharpness.get_boundary_sharpness(args)
+    parcellation_overlap.get_parcellation_overlaps(args)

@@ -86,6 +86,7 @@ def run_mapping(args):
     hemi = args.func.split('.func.gii')[0][-1]
     output = args.output
     tmp = f'{args.output}/tmp'
+    threshold = args.threshold
 
     # Load template networks.
     template = get_template_gii(hemi).darrays[0].data
@@ -99,7 +100,7 @@ def run_mapping(args):
     FC = np.nan_to_num(FC, 0)
 
     # Threshold each vertex to top 5% of connections.
-    FC[FC <= np.percentile(FC, 95, axis=1, keepdims=True)] = 0
+    FC[FC <= np.percentile(FC, threshold, axis=1, keepdims=True)] = 0
 
     # Define bad_vertices (those with zero variance: medial-wall and/or dropped signals).
     bad_vertices = np.argwhere(np.isclose(np.var(time_series, axis=0),0)).flatten()

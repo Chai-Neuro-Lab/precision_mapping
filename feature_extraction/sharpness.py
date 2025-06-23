@@ -43,7 +43,7 @@ def get_boundary_sharpness(args):
     borders_gii = nib.load(f'{tmp}/borders.{hemi}.func.gii')
 
 
-    # --- Define helper function for calculating sharnpess of single cluster ---
+    # --- Define function for calculating sharpness of single cluster ---
     def get_cluster_sharpness(cluster_data, border_data, distance=5):
         '''
         Input:
