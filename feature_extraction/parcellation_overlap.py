@@ -3,8 +3,8 @@ import pandas as pd
 import pandas as pd
 import nibabel as nib
 
-from scipy.spatial.distance import dice
 from importlib import resources
+from scipy.spatial.distance import dice
 
 
 def get_parcellation_overlaps(args):
